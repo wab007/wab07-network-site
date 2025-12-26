@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>wab07 Network</title>
+  <meta name="description" content="Infrastructure-minded Minecraft for USF. Live status, join steps, Discord, embedded map, and updates." />
+
+  <!-- Favicon -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="/favicon-16.png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <style>
+    :root{
+      --bg:#070a10;
+      --text:#e7eefc;
+      --muted:#9aa8c7;
+      --line:#1b2947;
+      --green:#46e6b3;
+      --cyan:#46b5ff;
+      --red:#ff5c7a;
+      --shadow: 0 10px 40px rgba(0,0,0,.45);
+      --radius: 18px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:
+        radial-gradient(900px 520px at 20% -10%, rgba(70,181,255,.18), transparent 60%),
+        radial-gradient(900px 520px at 90% 10%, rgba(70,230,179,.14), transparent 55%),
+        var(--bg);
+      color:var(--text);
+      font-family: var(--sans);
+    }
+    a{color:inherit}
+    .wrap{max-width:1100px;margin:0 auto;padding:28px 18px 54px}
+
+    .topbar{
+      display:flex;justify-content:space-between;align-items:center;gap:12px;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:14px 16px;
+      background:rgba(11,17,32,.82);
+      backdrop-filter: blur(10px);
+      box-shadow:var(--shadow);
+    }
+    .brand{display:flex;gap:12px;align-items:center;font-family:var(--mono)}
+    .dot{width:11px;height:11px;border-radius:50%;background:var(--green);box-shadow:0 0 14px rgba(70,230,179,.6)}
+    .muted{color:var(--muted)}
+    .nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+    .nav a{
+      font-family:var(--mono);
+      font-size:12px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      color:var(--muted);
+      text-decoration:none;
+    }
+    .nav a:hover{color:var(--text);border-color:#284070}
+
+    .grid{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap:16px;
+    }
+    @media(max-width:900px){.grid{grid-template-columns:1fr}}
+
+    .panel{
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:rgba(11,17,32,.75);
+      box-shadow:var(--shadow);
+      padding:18px;
+    }
+    h1{margin:0 0 10px;font-size:28px}
+    h2{margin:0 0 10px;font-family:var(--mono);font-size:13px;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}
+    .sub{color:var(--muted);margin:0 0 16px}
+
+    .terminal{
+      background:rgba(7,10,16,.78);
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px;
+      font-family:var(--mono);
+      font-size:13px;
+      overflow:auto;
+    }
+    .line{white-space:nowrap}
+    .prompt{color:var(--green)}
+    .path{color:var(--cyan)}
+
+    .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;
+      font-family:var(--mono);
+      font-size:12px;
+      padding:10px 14px;
+      border-radius:12px;
+      border:1px solid #2a4476;
+      background:rgba(70,181,255,.12);
+      color:var(--text);
+      cursor:pointer;
+      text-decoration:none;
+      user-select:none;
+    }
+    .btn:hover{background:rgba(70,181,255,.18)}
+    .btn.warn{border-color:#5b4a18;background:rgba(255,223,107,.09)}
+    .btn.warn:hover{background:rgba(255,223,107,.13)}
+    .btn.ghost{background:rgba(10,15,28,.55);border-color:var(--line);color:var(--muted)}
+    .btn.ghost:hover{border-color:#284070;color:var(--text)}
+
+    .status-big{
+      font-family:var(--mono);
+      font-size:26px;
+      margin:0;
+      display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    }
+    .badge{
+      font-family:var(--mono);
+      font-size:12px;
+      padding:5px 9px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      color:var(--muted);
+    }
+    .row{
+      display:flex;justify-content:space-between;gap:12px;
+      font-family:var(--mono);
+      font-size:12px;
+      color:var(--muted);
+      margin-top:8px;
+    }
+    .k{color:var(--muted)}
+    .v{color:var(--text)}
+    .hr{height:1px;background:var(--line);margin:14px 0}
+
+    .trip{
+      margin-top:16px;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    @media(max-width:900px){.trip{grid-template-columns:1fr}}
+    .mini{
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:rgba(10,15,28,.55);
+      padding:14px;
+    }
+    .mini .t{font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+    .mini .d{margin-top:6px;color:var(--muted);font-size:13px}
+    .mini code{font-family:var(--mono)}
+
+    .section{margin-top:18px}
+
+    /* Embedded map */
+    .map-wrap{
+      margin-top:12px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      overflow:hidden;
+      background:rgba(7,10,16,.65);
+    }
+    .map-top{
+      display:flex;justify-content:space-between;align-items:center;gap:10px;
+      padding:10px 12px;
+      border-bottom:1px solid var(--line);
+      font-family:var(--mono);
+      font-size:12px;
+      color:var(--muted);
+    }
+    iframe{
+      width:100%;
+      height:520px;
+      border:0;
+      display:block;
+      background:#000;
+    }
+    @media(max-width:900px){ iframe{height:460px} }
+
+    .post{
+      border:1px solid var(--line);
+      background:rgba(11,17,32,.60);
+      border-radius:14px;
+      padding:12px;
+      margin-top:10px;
+    }
+    .post-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+    .post-title{font-family:var(--mono)}
+    .post-date{font-family:var(--mono);font-size:12px;color:var(--muted)}
+    .post-body{margin-top:8px;color:var(--muted);white-space:pre-wrap}
+    .post-body a{color:var(--cyan)}
+
+    footer{margin-top:18px;text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+    .toast{
+      position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
+      background:rgba(11,17,32,.95);
+      border:1px solid var(--line);
+      padding:8px 14px;border-radius:999px;
+      font-family:var(--mono);font-size:12px;
+      opacity:0;transition:.2s;
+      pointer-events:none;
+      box-shadow: var(--shadow);
+    }
+    .toast.show{opacity:1}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <div>
+          <b>wab07 Network</b><br>
+          <span class="muted">USF Community Minecraft</span>
+        </div>
+      </div>
+      <div class="nav">
+        <a href="#status">status</a>
+        <a href="#join">join</a>
+        <a href="#how-to">how-to</a>
+        <a href="#about">about</a>
+        <a href="#map">map</a>
+        <a href="#updates">updates</a>
+        <a href="/admin.html">admin</a>
+        <a href="https://discord.gg/hQHQVc54" target="_blank" rel="noreferrer">discord</a>
+      </div>
+    </div>
+
+    <div class="grid" id="join">
+      <div class="panel">
+        <h1>Infrastructure-minded Minecraft for USF.</h1>
+        <p class="sub">Live status, embedded map, Discord access, and release-note style updates.</p>
+
+        <div class="terminal" aria-label="join command">
+          <div class="line"><span class="prompt">aidan@wab07</span>:<span class="path">~</span>$ <span class="muted"># Java Edition</span></div>
+          <div class="line"><span class="prompt">aidan@wab07</span>:<span class="path">~</span>$ connect <b id="java-host">usf.wab07.net</b></div>
+
+          <div class="line" style="margin-top:10px"><span class="prompt">aidan@wab07</span>:<span class="path">~</span>$ <span class="muted"># Bedrock Edition</span></div>
+          <div class="line"><span class="prompt">aidan@wab07</span>:<span class="path">~</span>$ connect <b id="bedrock-host">usf.wab07.net</b> <span class="muted">19132</span></div>
+        </div>
+
+        <div class="btnrow">
+          <button class="btn" id="copy-java" type="button">Copy Java Address</button>
+          <button class="btn warn" id="copy-bedrock" type="button">Copy Bedrock Address</button>
+          <a class="btn" href="https://discord.gg/hQHQVc54" target="_blank" rel="noreferrer">Join Discord</a>
+          <a class="btn ghost" href="#map">Jump to Embedded Map</a>
+        </div>
+
+        <div class="trip">
+          <div class="mini"><div class="t">Access</div><div class="d">USF-focused community. Discord is the source of truth for announcements and support.</div></div>
+          <div class="mini"><div class="t">Stability</div><div class="d">Built like a network: predictable uptime, clean configs, and release-note style updates.</div></div>
+          <div class="mini"><div class="t">Culture</div><div class="d">Friendly, low-drama server. Good builds, good people, and a long-term world.</div></div>
+        </div>
+      </div>
+
+      <div class="panel" id="status">
+        <h2>Network Status</h2>
+        <div class="muted" style="font-family:var(--mono);font-size:12px;margin-bottom:10px">Java probe: <span id="probe-host">usf.wab07.net</span></div>
+
+        <p class="status-big">
+          <span id="status-text" class="muted">Checking…</span>
+          <span class="badge" id="status-badge">—</span>
+        </p>
+
+        <div class="row"><span class="k">Players</span><span class="v" id="players">—</span></div>
+        <div class="row"><span class="k">Ping</span><span class="v" id="ping">—</span></div>
+        <div class="row"><span class="k">Version</span><span class="v" id="version">—</span></div>
+        <div class="row"><span class="k">Last check</span><span class="v" id="last-check">—</span></div>
+
+        <div class="hr"></div>
+        <div class="muted" style="font-family:var(--mono);font-size:12px">Status data via public probe API.</div>
+      </div>
+    </div>
+
+    <div class="panel section" id="how-to">
+      <h2>How to Join</h2>
+      <div class="trip">
+        <div class="mini">
+          <div class="t">Step 1 — Join Discord</div>
+          <div class="d">Announcements, rules, and support live here.
+            <div class="btnrow" style="margin-top:10px">
+              <a class="btn ghost" href="https://discord.gg/hQHQVc54" target="_blank" rel="noreferrer">Open Discord</a>
+            </div>
+          </div>
+        </div>
+        <div class="mini"><div class="t">Step 2 — Configure Minecraft</div><div class="d">Use a modern client and stable network. If you hit an error, copy the exact message and bring it to Discord.</div></div>
+        <div class="mini"><div class="t">Step 3 — Connect</div><div class="d"><b>Java:</b> <code class="muted">usf.wab07.net</code><br><br><b>Bedrock:</b> <code class="muted">usf.wab07.net:19132</code></div></div>
+      </div>
+    </div>
+
+    <div class="panel section" id="about">
+      <h2>About</h2>
+      <p class="muted" style="max-width:950px">
+        The wab07 Network is a small, infrastructure-minded Minecraft community centered around USF.
+        The goal is simple: stable gameplay, clean governance, and a server treated like a system.
+      </p>
+    </div>
+
+    <div class="panel section" id="map">
+      <h2>Server Map</h2>
+      <p class="muted">Embedded live map (opens in a new tab if you prefer full-screen navigation).</p>
+
+      <div class="btnrow" style="margin-top:10px">
+        <a class="btn" id="map-open" href="https://map.wab07.net" target="_blank" rel="noreferrer">Open Map in New Tab</a>
+        <button class="btn ghost" id="copy-map" type="button">Copy Map URL</button>
+      </div>
+
+      <div class="map-wrap" style="margin-top:12px">
+        <div class="map-top">
+          <div>map: <span id="map-url">https://map.wab07.net</span></div>
+          <div class="muted">embedded iframe</div>
+        </div>
+        <iframe id="map-frame" title="wab07 Server Map" loading="lazy" referrerpolicy="no-referrer"></iframe>
+      </div>
+    </div>
+
+    <div class="panel section" id="updates">
+      <h2>Network Updates</h2>
+      <div id="posts"></div>
+    </div>
+
+    <footer>
+      <span id="year"></span> • wab07 Network • built to be boringly reliable
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">Copied</div>
+
+  <script>
+    const JAVA_ADDR = "usf.wab07.net";
+    const BEDROCK_ADDR = "usf.wab07.net:19132";
+    const JAVA_PROBE = "usf.wab07.net";
+    const MAP_URL = "https://map.wab07.net";
+    const STATUS_API = host => `https://api.mcstatus.io/v2/status/java/${encodeURIComponent(host)}`;
+
+    const $ = id => document.getElementById(id);
+    const set = (id, v) => { const e = $(id); if (e) e.textContent = v; };
+
+    function toast(msg){
+      const t = $("toast");
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(()=>t.classList.remove("show"), 1400);
+    }
+    async function copy(text){
+      try{ await navigator.clipboard.writeText(text); toast("Copied: " + text); }
+      catch{ toast("Copy failed"); }
+    }
+    function setStatus(ok){
+      const st = $("status-text");
+      const bd = $("status-badge");
+      if (!st || !bd) return;
+      st.textContent = ok ? "Online" : "Offline";
+      st.style.color = ok ? "var(--green)" : "var(--red)";
+      bd.textContent = ok ? "ONLINE" : "OFFLINE";
+      bd.style.color = ok ? "var(--green)" : "var(--red)";
+    }
+    async function checkStatus(){
+      set("last-check", new Date().toLocaleTimeString());
+      try{
+        const res = await fetch(STATUS_API(JAVA_PROBE), { cache: "no-store" });
+        if (!res.ok) throw new Error("bad status");
+        const d = await res.json();
+        setStatus(!!d.online);
+        set("players", `${d.players?.online ?? "—"} / ${d.players?.max ?? "—"}`);
+        set("ping", typeof d.latency === "number" ? `${Math.round(d.latency)} ms` : "—");
+        set("version", d.version?.name_clean ?? d.version?.name ?? "—");
+      }catch{
+        setStatus(false);
+        set("players","—"); set("ping","—"); set("version","—");
+      }
+    }
+
+    function escapeHtml(s){
+      return String(s)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+    async function loadPosts(){
+      const root = $("posts");
+      if (!root) return;
+      root.innerHTML = "";
+      try{
+        const r = await fetch("/api/posts", { cache: "no-store" });
+        if (!r.ok) throw new Error("posts api missing");
+        const posts = await r.json();
+        if (!Array.isArray(posts) || posts.length === 0) throw new Error("no posts");
+        posts.forEach(p=>{
+          const el = document.createElement("div");
+          el.className = "post";
+          el.innerHTML = `
+            <div class="post-top">
+              <div class="post-title">${escapeHtml(p.title ?? "Untitled")}</div>
+              <div class="post-date">${escapeHtml(p.date ?? "")}</div>
+            </div>
+            <div class="post-body">${escapeHtml(p.body ?? "")}</div>
+          `;
+          root.appendChild(el);
+        });
+      }catch{
+        root.innerHTML = `
+          <div class="post">
+            <div class="post-top"><div class="post-title">No updates posted</div><div class="post-date"></div></div>
+            <div class="post-body">Log into <a href="/admin.html" style="color:var(--cyan)">admin</a> to publish updates.</div>
+          </div>`;
+      }
+    }
+
+    set("java-host", JAVA_ADDR);
+    set("bedrock-host", "usf.wab07.net");
+    set("probe-host", JAVA_PROBE);
+    $("copy-java")?.addEventListener("click", ()=>copy(JAVA_ADDR));
+    $("copy-bedrock")?.addEventListener("click", ()=>copy(BEDROCK_ADDR));
+    $("copy-map")?.addEventListener("click", ()=>copy(MAP_URL));
+    $("map-open")?.setAttribute("href", MAP_URL);
+    set("map-url", MAP_URL);
+    const frame = $("map-frame"); if (frame) frame.src = MAP_URL;
+    set("year", String(new Date().getFullYear()));
+
+    loadPosts();
+    checkStatus();
+    setInterval(checkStatus, 10000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+[
+  {
+    "title": "Admin panel enabled",
+    "date": "2025-12-26",
+    "body": "Updates are now managed in the admin panel at /admin.html (login required)."
+  }
+]
